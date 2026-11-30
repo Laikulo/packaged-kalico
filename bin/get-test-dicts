@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+set -xe
+
+shopt -s lastpipe
+
+dest="${1?Destination required}"
+target_release="${2}"
+
+base_url="https://api.github.com/repos/Laikulo/kalico-test-dicts"
+if [[ $target_release ]]; then
+	release_url="${base_url}/releases/tags/${target_release}"
+else
+	release_url="${base_url}/releases/latest" 
+fi
+
+curl --fail -s -L "${release_url}" | jq '.assets[]|select(.name=="dicts.tar.zstd").browser_download_url' -r | read asset_url
+
+echo "${asset_url}"
+
+curl --fail -L "${asset_url}" -o "${dest}" -\#
