@@ -6,8 +6,9 @@ RELEASE=dev0
 
 pyenv: .venv/.deps-installed
 
-pybuild: pyenv pytree
-	./.venv/bin/pyproject-build kalico --outdir dist/
+pybuild: build-report.json
+build-report.json: pyenv pytree
+	./.venv/bin/pyproject-build kalico --outdir dist/ --report build-report.json
 
 pytree: kalico/pyproject.toml kalico/.version kalico/README.md
 
@@ -43,15 +44,15 @@ kalico/.version: .git/modules/kalico/HEAD
 .venv.test/pyvenv.cfg:
 	python3 -m venv .venv.test --upgrade-deps --prompt kalico
 
-.venv.test/.installed: .venv.test/pyvenv.cfg
-	.venv.test/bin/pip install dist/kalico*.whl
+.venv.test/.installed: .venv.test/pyvenv.cfg build-report.json .venv/.deps-installed
+	.venv.test/bin/pip install $(shell bin/whl-from-report ./build-report.json)
 	touch $@
 
 check: .venv.test/.installed
 	.venv.test/bin/kalico --import-test
 
 clean:
-	rm -rf kalico dist .venv.test
+	rm -rf kalico dist .venv.test build-report.json
 
 distclean: clean
 	rm -rf .venv
