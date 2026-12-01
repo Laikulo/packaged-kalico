@@ -1,6 +1,6 @@
 all: pybuild
 
-RELEASE=dev0
+RELEASE=dev1
 
 EXCLUDED_TESTS:=test_buildcommands_kconfig.py test_kconfig_defconfig_roundtrip.py
 
