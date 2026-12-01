@@ -2,6 +2,7 @@ all: pybuild
 
 RELEASE=dev1
 
+# These tests exersise components exclusive to the C part of klipper
 EXCLUDED_TESTS:=test_buildcommands_kconfig.py test_kconfig_defconfig_roundtrip.py
 
 .PHONY: all pyenv pybuild pytree check check-smoke check-pytest
