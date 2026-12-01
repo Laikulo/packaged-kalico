@@ -77,4 +77,4 @@ clean:
 	rm -rf kalico dist .venv.pytest .venv.smoketest build-report.json
 
 distclean: clean
-	rm -rf .venv
+	rm -rf .venv kalico-dicts.tar.zst
