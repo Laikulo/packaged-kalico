@@ -4,6 +4,10 @@
 # Working tree
 /kalico/
 
+# Test resources
+/kalico-dicts/
+/kalico-dicts.tar.zst
+
 # Outputs
 /dist/
 /build-report.json

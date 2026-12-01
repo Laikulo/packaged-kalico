@@ -45,10 +45,13 @@ kalico/.version: .git/modules/kalico/HEAD
 	python3 -m venv .venv.test --upgrade-deps --prompt kalico
 
 .venv.test/.installed: .venv.test/pyvenv.cfg build-report.json .venv/.deps-installed
-	.venv.test/bin/pip install $(shell bin/whl-from-report ./build-report.json)
+	.venv.test/bin/pip install $(shell bin/whl-from-report ./build-report.json) pytest
 	touch $@
 
-check: .venv.test/.installed
+kalico-dicts.tar.zst:
+	bin/get-test-dicts $@
+
+check: .venv.test/.installed kalico-dicts.tar.zst
 	.venv.test/bin/kalico --import-test
 
 clean:
