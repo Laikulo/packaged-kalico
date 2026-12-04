@@ -1,6 +1,6 @@
 all: pybuild
 
-RELEASE=dev1
+RELEASE=dev0
 
 # These tests exersise components exclusive to the C part of klipper
 EXCLUDED_TESTS:=test_buildcommands_kconfig.py test_kconfig_defconfig_roundtrip.py
